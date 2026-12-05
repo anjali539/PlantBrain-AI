@@ -1,0 +1,24 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Database files
+*.db
+
+# Vector database
+vector_db/
+chroma_db/
+
+# Temporary files
+.DS_Store
+.vscode/
+
+# Instance folder
+instance/

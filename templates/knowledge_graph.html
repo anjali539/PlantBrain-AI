@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>🕸 Knowledge Graph</h2>
+
+    <div class="card mt-4">
+
+        <div class="card-body">
+
+            <h4>Plant Equipment Relationships</h4>
+
+            <hr>
+
+            {% for entity in entities %}
+
+                <div class="mb-3">
+
+                    <h5>🏭 {{ entity[1] }}</h5>
+
+                    <ul>
+
+                        <li>Document ID : {{ entity[2] }}</li>
+
+                        <li>Entity Type : {{ entity[0] }}</li>
+
+                    </ul>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

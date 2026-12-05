@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Document</title>
+</head>
+<body>
+
+    <h1>📂 Upload Industrial Document</h1>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+
+    <input type="file" name="document" required>
+
+    <button id="uploadBtn" class="btn btn-primary">
+    Upload
+    </button>
+
+    </form>
+
+<script>
+document.querySelector("form").onsubmit=function(){
+
+document.getElementById("uploadBtn").disabled=true;
+
+document.getElementById("uploadBtn").innerHTML="Uploading...";
+
+}
+</script>
+    
+
+</body>
+</html>

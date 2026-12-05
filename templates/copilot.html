@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">🤖 PlantBrain AI Copilot</h2>
+
+    <!-- Ask Question -->
+    <form action="/ask" method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Ask anything about uploaded documents
+            </label>
+
+            <input
+                type="text"
+                name="question"
+                class="form-control"
+                placeholder="Example: Why is Pump P-101 failing?"
+                required
+            >
+
+        </div>
+
+        <button class="btn btn-primary">
+            🚀 Ask AI
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% if answer %}
+
+<div class="card mt-3 shadow">
+
+<div class="card-header bg-primary text-white">
+
+📄 Source Citation
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+This AI answer is generated using
+
+<b>
+
+{{source}}
+
+</b>
+
+</p>
+
+<a
+
+href="/view/{{source}}"
+
+target="_blank"
+
+class="btn btn-success"
+
+>
+
+View Original PDF
+
+</a>
+
+</div>
+
+</div>
+
+    <!-- Question -->
+
+    <div class="card shadow mb-3">
+
+        <div class="card-header bg-dark text-white">
+
+            ❓ Your Question
+
+        </div>
+
+        <div class="card-body">
+
+            {{ question }}
+
+        </div>
+
+    </div>
+
+    <!-- AI Answer -->
+
+    <div class="card shadow mb-3">
+
+        <div class="card-header bg-success text-white">
+
+            🤖 AI Investigation Report
+
+        </div>
+
+        <div class="card-body">
+
+            {{ answer|replace('\n','<br>')|safe }}
+
+        </div>
+
+    </div>
+
+    <hr>
+
+<h5>🧠 AI Reasoning</h5>
+
+<div class="alert alert-secondary">
+
+{{ reasoning }}
+
+</div>
+
+<h5>📑 Evidence Used</h5>
+
+<div class="card">
+
+<div class="card-body">
+
+<pre style="white-space: pre-wrap;">
+
+{{ evidence }}
+
+</pre>
+
+</div>
+
+</div>
+
+    <!-- Source Documents -->
+
+    {% if source %}
+
+    <div class="card shadow mb-3">
+        <h6>📄 Source Documents</h6>
+        <div class="alert alert-info">
+        {{source|safe}}
+        </div>
+    </div>
+
+    {% endif %}
+
+    <!-- Confidence -->
+
+    <div class="card shadow mb-3">
+
+        <div class="card-header bg-warning">
+
+            🎯 AI Confidence
+
+        </div>
+
+        <div class="progress mt-3">
+        <div class="progress-bar bg-success"
+        style="width:{{confidence}}%;">
+        {{confidence}}%
+        </div>
+        </div>
+
+    </div>
+
+    <!-- Response Time -->
+
+    <div class="card shadow mb-3">
+
+        <div class="card-header bg-secondary text-white">
+
+            ⏱ Response Time
+
+        </div>
+
+        <div class="card-body text-center">
+
+            <h4>{{ search_time }} sec</h4>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
